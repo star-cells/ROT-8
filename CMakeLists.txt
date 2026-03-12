@@ -8,7 +8,9 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wpedantic")
 
 add_library(rot8 STATIC
     rot8.c
-    rot8_error.h
+    rot8_io.c
+    rot8_error.c
+    rot8_mem.c
 )
 
 target_include_directories(rot8 PUBLIC

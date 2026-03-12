@@ -1,26 +1,17 @@
 #include "rot8.h"
+// #include "rot8_error.h"
+#include "rot8_io.h"
+#include "rot8_mem.h"
 #include <limits.h>
 #include <stdbit.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 struct rot8_iter {
   rot8_data *mem_now;
-  rot8_bytecode *ins_now;
+  rot8_ins *ins_now;
 };
 
-void rot8_mem_init(rot8_data **mem) { *mem = malloc(sizeof(**mem)); }
-
-void rot8_mem_free(rot8_data *mem) { free(mem); }
-
-void rot8_ins_init(rot8_bytecode **ins) {
-  *ins = malloc(sizeof(**ins) * INS_SIZE);
-}
-
-void rot8_ins_free(rot8_bytecode *ins) { free(ins); }
-
 void step_ins(rot8_iter *iter) {
-  switch (*iter->ins_now) {
+  switch (iter->ins_now->bytecode) {
   case STP:
     stp(iter);
     break;
@@ -40,24 +31,25 @@ void step_ins(rot8_iter *iter) {
     ret(iter);
     break;
   case OUT:
-    putchar((int)out(iter));
+    rot8_out_io(iter);
     break;
   case INP:
-    inp(iter, (rot8_data)getchar());
+    rot8_inp_io(iter);
     break;
   default:;
   }
 }
 
 void run(rot8_bytecode *raw_ins, int step) {
-  rot8_bytecode *ins;
+  rot8_ins *ins;
   rot8_data *mem;
   rot8_mem_init(&mem);
   rot8_ins_init(&ins);
   rot8_iter it;
   rot8_iter_init(&it, mem, ins);
   for (int i = 0; i < step; i++) {
-    (it.ins_now)[i] = raw_ins[i];
+    (it.ins_now)[i].bytecode = raw_ins[i];
+    (it.ins_now)[i].bnz_check = false;
   }
   for (int i = 0; i < step; i++) {
     step_ins(&it);
@@ -67,7 +59,7 @@ void run(rot8_bytecode *raw_ins, int step) {
   rot8_ins_free(ins);
 }
 
-void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_bytecode *ins) {
+void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_ins *ins) {
   iter->mem_now = mem;
   iter->ins_now = ins;
 }
@@ -85,14 +77,14 @@ void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
 void bnz(rot8_iter *iter) {
   if ((*(iter->mem_now) & 1) == 0) {
-    for (; *(iter->ins_now) != RET; iter->ins_now++)
+    for (; iter->ins_now->bytecode != RET; iter->ins_now++)
       ;
     iter->ins_now++;
   }
 }
 
 void ret(rot8_iter *iter) {
-  for (; *(iter->ins_now) != BNZ; iter->ins_now--)
+  for (; iter->ins_now->bytecode != BNZ; iter->ins_now--)
     ;
 }
 
