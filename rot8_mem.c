@@ -1,7 +1,12 @@
 #include "rot8_mem.h"
+#include "rot8.h"
 #include <stdlib.h>
+#include <string.h>
 
-void rot8_mem_init(rot8_data **mem) { *mem = malloc(sizeof(**mem)); }
+void rot8_mem_init(rot8_data **mem) {
+  *mem = malloc(sizeof(**mem) * MEM_SIZE);
+  memset(*mem, 0, sizeof(**mem) * MEM_SIZE);
+}
 
 void rot8_mem_free(rot8_data *mem) { free(mem); }
 

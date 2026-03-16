@@ -38,6 +38,7 @@ void step_ins(rot8_iter *iter) {
     break;
   default:;
   }
+  iter->ins_now ++;
 }
 
 void run(rot8_bytecode *raw_ins, int step) {
@@ -47,13 +48,13 @@ void run(rot8_bytecode *raw_ins, int step) {
   rot8_ins_init(&ins);
   rot8_iter it;
   rot8_iter_init(&it, mem, ins);
-  for (int i = 0; i < step; i++) {
+  int i = 0;
+  for (i = 0; i < step; i++) {
     (it.ins_now)[i].bytecode = raw_ins[i];
-    (it.ins_now)[i].bnz_check = false;
+    (it.ins_now)[i].jump_check = false;
   }
-  for (int i = 0; i < step; i++) {
+  for (i = 0; (it.ins_now)!=(ins+step); i++) {
     step_ins(&it);
-    it.ins_now++;
   }
   rot8_mem_free(mem);
   rot8_ins_free(ins);
@@ -64,9 +65,9 @@ void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_ins *ins) {
   iter->ins_now = ins;
 }
 
-void stp(rot8_iter *iter) { iter->ins_now++; }
+void stp(rot8_iter *iter) { iter->mem_now++; }
 
-void btp(rot8_iter *iter) { iter->ins_now--; }
+void btp(rot8_iter *iter) { iter->mem_now--; }
 
 void ror(rot8_iter *iter) {
   *(iter->mem_now) = ((*(iter->mem_now) & 1) << (DATA_WIDTH - 1) |
@@ -77,15 +78,20 @@ void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
 void bnz(rot8_iter *iter) {
   if ((*(iter->mem_now) & 1) == 0) {
+    iter->ins_now->jump_check = false;
     for (; iter->ins_now->bytecode != RET; iter->ins_now++)
       ;
-    iter->ins_now++;
+    return;
   }
+  iter->ins_now->jump_check = true;
+  return;
 }
 
 void ret(rot8_iter *iter) {
-  for (; iter->ins_now->bytecode != BNZ; iter->ins_now--)
+  for (; iter->ins_now->bytecode != BNZ || iter->ins_now->jump_check != true;
+       iter->ins_now--)
     ;
+  iter->ins_now--;
 }
 
 rot8_data out(rot8_iter *iter) { return (*(iter->mem_now)); }

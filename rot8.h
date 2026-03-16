@@ -25,7 +25,7 @@ typedef enum {
 
 typedef struct rot8_ins {
   rot8_bytecode bytecode;
-  bool bnz_check;
+  bool jump_check;
 } rot8_ins;
 
 typedef struct rot8_iter rot8_iter;
