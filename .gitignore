@@ -2,5 +2,3 @@ build/
 .cache/
 .continue/
 .vscode/
-compile_commands.json
-.kateproject.build
