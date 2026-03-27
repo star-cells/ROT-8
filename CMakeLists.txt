@@ -1,27 +1,13 @@
 cmake_minimum_required(VERSION 3.10)
-project(rot8_project)
+project(Rot8 C)
 
-set(CMAKE_C_STANDARD 99)
-set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD 11)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wpedantic")
+include_directories(include)
 
-add_library(rot8 STATIC
-    rot8.c
-    rot8_io.c
-    rot8_error.c
-    rot8_mem.c
-)
+file(GLOB_RECURSE SOURCES "src/*.c")
 
-target_include_directories(rot8 PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
-)
+add_library(rot8_core STATIC ${SOURCES})
 
-add_executable(test_rot8
-    test.c
-)
-
-target_link_libraries(test_rot8 rot8)
-
-enable_testing()
-add_test(NAME test_rot8 COMMAND test_rot8)
+add_executable(rot8_test tests/vm_test.c)
+target_link_libraries(rot8_test rot8_core)
