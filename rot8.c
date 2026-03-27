@@ -7,11 +7,12 @@
 
 struct rot8_iter {
   rot8_data *mem_now;
-  rot8_ins *ins_now;
+  rot8_bytecode *ins_now;
+  rot8_loop_depth loop_depth;
 };
 
 void step_ins(rot8_iter *iter) {
-  switch (iter->ins_now->bytecode) {
+  switch (*(iter->ins_now)) {
   case STP:
     stp(iter);
     break;
@@ -38,29 +39,50 @@ void step_ins(rot8_iter *iter) {
     break;
   default:;
   }
-  iter->ins_now ++;
+  iter->ins_now++;
 }
 
-void run(rot8_bytecode *raw_ins, int step) {
-  rot8_ins *ins;
+rot8_bytecode rot8_translate(char c) {
+  switch (c) {
+  case '>':
+    return (STP);
+  case '<':
+    return (BTP);
+  case '+':
+    return (ROR);
+  case '-':
+    return (FLB);
+  case '[':
+    return (BNZ);
+  case ']':
+    return (RET);
+  case '.':
+    return (OUT);
+  case ',':
+    return (INP);
+  default:;
+  }
+  return (OUT);
+}
+
+inline void run(char raw_ins[], int step) {
+  rot8_bytecode *ins;
   rot8_data *mem;
+  rot8_iter it;
   rot8_mem_init(&mem);
   rot8_ins_init(&ins);
-  rot8_iter it;
   rot8_iter_init(&it, mem, ins);
-  int i = 0;
-  for (i = 0; i < step; i++) {
-    (it.ins_now)[i].bytecode = raw_ins[i];
-    (it.ins_now)[i].jump_check = false;
+  for (int i = 0; i < step; i++) {
+    (it.ins_now)[i] = rot8_translate(raw_ins[i]);
   }
-  for (i = 0; (it.ins_now)!=(ins+step); i++) {
+  while (it.ins_now != (ins + step)) {
     step_ins(&it);
   }
   rot8_mem_free(mem);
   rot8_ins_free(ins);
 }
 
-void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_ins *ins) {
+void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_bytecode *ins) {
   iter->mem_now = mem;
   iter->ins_now = ins;
 }
@@ -76,21 +98,33 @@ void ror(rot8_iter *iter) {
 
 void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
+// TODO
 void bnz(rot8_iter *iter) {
   if ((*(iter->mem_now) & 1) == 0) {
-    iter->ins_now->jump_check = false;
-    for (; iter->ins_now->bytecode != RET; iter->ins_now++)
-      ;
-    return;
+    iter->loop_depth = 0;
+    iter->ins_now++;
+    while (iter->loop_depth != 0 || *(iter->ins_now) != RET) {
+      if (*(iter->ins_now) == BNZ)
+        iter->loop_depth++;
+      else if (*(iter->ins_now) == RET)
+        iter->loop_depth--;
+      iter->ins_now++;
+    }
   }
-  iter->ins_now->jump_check = true;
-  return;
 }
 
+// TODO
 void ret(rot8_iter *iter) {
-  for (; iter->ins_now->bytecode != BNZ || iter->ins_now->jump_check != true;
-       iter->ins_now--)
-    ;
+  iter->loop_depth = 0;
+  iter->ins_now--;
+  while (iter->loop_depth != 0 || *(iter->ins_now) != BNZ) {
+    if (*(iter->ins_now) == BNZ)
+      iter->loop_depth--;
+    else if (*(iter->ins_now) == RET) {
+      iter->loop_depth++;
+    }
+    iter->ins_now--;
+  }
   iter->ins_now--;
 }
 

@@ -10,6 +10,8 @@ void rot8_mem_init(rot8_data **mem) {
 
 void rot8_mem_free(rot8_data *mem) { free(mem); }
 
-void rot8_ins_init(rot8_ins **ins) { *ins = malloc(sizeof(**ins) * INS_SIZE); }
+void rot8_ins_init(rot8_bytecode **ins) {
+  *ins = malloc(sizeof(**ins) * INS_SIZE);
+}
 
-void rot8_ins_free(rot8_ins *ins) { free(ins); }
+void rot8_ins_free(rot8_bytecode *ins) { free(ins); }

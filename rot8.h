@@ -9,6 +9,7 @@
 #define JUMP_TABLE_SIZE INS_SIZE
 
 typedef uint8_t rot8_data;
+typedef uint8_t rot8_loop_depth;
 
 #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
 
@@ -23,14 +24,9 @@ typedef enum {
   INP, // INPut byte,','
 } rot8_bytecode;
 
-typedef struct rot8_ins {
-  rot8_bytecode bytecode;
-  bool jump_check;
-} rot8_ins;
-
 typedef struct rot8_iter rot8_iter;
 
-void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_ins *ins);
+void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_bytecode *ins);
 // void rot8_iter_free(rot8_iter *iter);
 
 void step_ins(rot8_iter *iter);
@@ -44,6 +40,6 @@ void ret(rot8_iter *iter);
 rot8_data out(rot8_iter *iter);
 void inp(rot8_iter *iter, rot8_data input);
 
-void run(rot8_bytecode *raw_ins, int step);
+void run(char raw_ins[], int step);
 
 #endif
