@@ -14,14 +14,14 @@ typedef uint8_t rot8_loop_depth;
 #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
 
 typedef enum {
-  STP, // Step Tape Pointer,'>'
-  BTP, // Back Tape Pointer,'<'
-  ROR, // ROtate Right,'-'
-  FLB, // Flip Last Bit,'+'
-  BNZ, // Branch Not Zero,'['
-  RET, // RETurn,']'
-  OUT, // OUTput byte,'.'
-  INP, // INPut byte,','
+    STP, // Step Tape Pointer,'>'
+    BTP, // Back Tape Pointer,'<'
+    ROR, // ROtate Right,'-'
+    FLB, // Flip Last Bit,'+'
+    BNZ, // Branch Not Zero,'['
+    RET, // RETurn,']'
+    OUT, // OUTput byte,'.'
+    INP, // INPut byte,','
 } rot8_bytecode;
 
 typedef struct rot8_iter rot8_iter;

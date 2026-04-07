@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 void rot8_out_io(rot8_iter *it) {
-  // putchar(out(it));
-  printf("%d\n", out(it));
+    // putchar(out(it));
+    printf("%d\n", out(it));
 }
 void rot8_inp_io(rot8_iter *it) { inp(it, (rot8_data)getchar()); }
