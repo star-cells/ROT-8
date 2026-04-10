@@ -25,11 +25,11 @@ void step_ins(rot8_iter *iter) {
     case FLB:
 	flb(iter);
 	break;
-    case BNZ:
-	bnz(iter);
+    case BIZ:
+	biz(iter);
 	break;
-    case RIZ:
-	riz(iter);
+    case RNZ:
+	rnz(iter);
 	break;
     case OUT:
 	rot8_out_io(iter);
@@ -53,9 +53,9 @@ rot8_bytecode rot8_translate(char c) {
     case '-':
 	return (FLB);
     case '[':
-	return (BNZ);
+	return (BIZ);
     case ']':
-	return (RIZ);
+	return (RNZ);
     case '.':
 	return (OUT);
     case ',':
@@ -99,14 +99,14 @@ void ror(rot8_iter *iter) {
 void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
 // TODO
-void bnz(rot8_iter *iter) {
+void biz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 0) {
 	iter->loop_depth = 0;
 	iter->ins_now++;
-	while (iter->loop_depth != 0 || *(iter->ins_now) != RIZ) {
-	    if (*(iter->ins_now) == BNZ)
+	while (iter->loop_depth != 0 || *(iter->ins_now) != RNZ) {
+	    if (*(iter->ins_now) == BIZ)
 		iter->loop_depth++;
-	    else if (*(iter->ins_now) == RIZ)
+	    else if (*(iter->ins_now) == RNZ)
 		iter->loop_depth--;
 	    iter->ins_now++;
 	}
@@ -114,14 +114,14 @@ void bnz(rot8_iter *iter) {
 }
 
 // TODO
-void riz(rot8_iter *iter) {
+void rnz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 1) {
 	iter->loop_depth = 0;
 	iter->ins_now--;
-	while (iter->loop_depth != 0 || *(iter->ins_now) != BNZ) {
-	    if (*(iter->ins_now) == BNZ)
+	while (iter->loop_depth != 0 || *(iter->ins_now) != BIZ) {
+	    if (*(iter->ins_now) == BIZ)
 		iter->loop_depth--;
-	    else if (*(iter->ins_now) == RIZ)
+	    else if (*(iter->ins_now) == RNZ)
 		iter->loop_depth++;
 	    iter->ins_now--;
 	}

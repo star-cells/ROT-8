@@ -18,8 +18,8 @@ typedef enum {
     BTP, // Back Tape Pointer,'<'
     ROR, // ROtate Right,'-'
     FLB, // Flip Last Bit,'+'
-    BNZ, // Branch Not Zero,'['
-    RIZ, // Return If Zero,']'
+    BIZ, // Branch If Zero,'['
+    RNZ, // Return Not Zero,']'
     OUT, // OUTput byte,'.'
     INP, // INPut byte,','
 } rot8_bytecode;
@@ -35,8 +35,8 @@ void stp(rot8_iter *iter);
 void btp(rot8_iter *iter);
 void ror(rot8_iter *iter);
 void flb(rot8_iter *iter);
-void bnz(rot8_iter *iter);
-void riz(rot8_iter *iter);
+void biz(rot8_iter *iter);
+void rnz(rot8_iter *iter);
 rot8_data out(rot8_iter *iter);
 void inp(rot8_iter *iter, rot8_data input);
 
