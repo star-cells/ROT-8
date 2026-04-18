@@ -93,7 +93,7 @@ void stp(rot8_iter *iter) { iter->mem_now++; }
 void btp(rot8_iter *iter) { iter->mem_now--; }
 
 void ror(rot8_iter *iter) {
-    *(iter->mem_now) = ((*(iter->mem_now) & 1) << (DATA_WIDTH - 1) |
+    *(iter->mem_now) = ((*(iter->mem_now) & 1) << (UNIT_SIZE - 1) |
 			(*(iter->mem_now)) >> 1);  // Rotate right pointed data
 }
 
