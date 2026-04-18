@@ -6,7 +6,6 @@
 
 #define MEM_SIZE 256
 #define INS_SIZE 16384
-#define JUMP_TABLE_SIZE INS_SIZE
 
 typedef uint8_t rot8_data;
 typedef uint8_t rot8_loop_depth;
@@ -14,14 +13,14 @@ typedef uint8_t rot8_loop_depth;
 #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
 
 typedef enum {
-    STP, // Step Tape Pointer,'>'
-    BTP, // Back Tape Pointer,'<'
-    ROR, // ROtate Right,'-'
-    FLB, // Flip Last Bit,'+'
-    BIZ, // Branch If Zero,'['
-    RNZ, // Return Not Zero,']'
-    OUT, // OUTput byte,'.'
-    INP, // INPut byte,','
+    STP,  // Step Tape Pointer,'>'
+    BTP,  // Back Tape Pointer,'<'
+    ROR,  // ROtate Right,'-'
+    FLB,  // Flip Last Bit,'+'
+    BIZ,  // Branch If Zero,'['
+    RNZ,  // Return Not Zero,']'
+    OUT,  // OUTput byte,'.'
+    INP,  // INPut byte,','
 } rot8_bytecode;
 
 typedef struct rot8_iter rot8_iter;

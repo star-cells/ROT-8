@@ -1,7 +1,9 @@
 #include "rot8/rot8_mem.h"
-#include "rot8/rot8.h"
+
 #include <stdlib.h>
 #include <string.h>
+
+#include "rot8/rot8.h"
 
 void rot8_mem_init(rot8_data **mem) {
     *mem = malloc(sizeof(**mem) * MEM_SIZE);

@@ -1,9 +1,10 @@
 #include "rot8/rot8.h"
 // #include "rot8_error.h"
-#include "rot8/rot8_io.h"
-#include "rot8/rot8_mem.h"
 #include <limits.h>
 #include <stdbit.h>
+
+#include "rot8/rot8_io.h"
+#include "rot8/rot8_mem.h"
 
 struct rot8_iter {
     rot8_data *mem_now;
@@ -13,59 +14,59 @@ struct rot8_iter {
 
 void step_ins(rot8_iter *iter) {
     switch (*(iter->ins_now)) {
-    case STP:
-	stp(iter);
-	break;
-    case BTP:
-	btp(iter);
-	break;
-    case ROR:
-	ror(iter);
-	break;
-    case FLB:
-	flb(iter);
-	break;
-    case BIZ:
-	biz(iter);
-	break;
-    case RNZ:
-	rnz(iter);
-	break;
-    case OUT:
-	rot8_out_io(iter);
-	break;
-    case INP:
-	rot8_inp_io(iter);
-	break;
-    default:;
+	case STP:
+	    stp(iter);
+	    break;
+	case BTP:
+	    btp(iter);
+	    break;
+	case ROR:
+	    ror(iter);
+	    break;
+	case FLB:
+	    flb(iter);
+	    break;
+	case BIZ:
+	    biz(iter);
+	    break;
+	case RNZ:
+	    rnz(iter);
+	    break;
+	case OUT:
+	    rot8_out_io(iter);
+	    break;
+	case INP:
+	    rot8_inp_io(iter);
+	    break;
+	default:;
     }
     iter->ins_now++;
 }
 
 rot8_bytecode rot8_translate(char c) {
     switch (c) {
-    case '>':
-	return (STP);
-    case '<':
-	return (BTP);
-    case '+':
-	return (ROR);
-    case '-':
-	return (FLB);
-    case '[':
-	return (BIZ);
-    case ']':
-	return (RNZ);
-    case '.':
-	return (OUT);
-    case ',':
-	return (INP);
-    default:;
+	case '>':
+	    return (STP);
+	case '<':
+	    return (BTP);
+	case '+':
+	    return (ROR);
+	case '-':
+	    return (FLB);
+	case '[':
+	    return (BIZ);
+	case ']':
+	    return (RNZ);
+	case '.':
+	    return (OUT);
+	case ',':
+	    return (INP);
+	default:;
     }
     return (OUT);
 }
 
-inline void run(char raw_ins[], int step) {
+void run(char raw_ins[], int step) {
     rot8_bytecode *ins;
     rot8_data *mem;
     rot8_iter it;
@@ -93,12 +94,11 @@ void btp(rot8_iter *iter) { iter->mem_now--; }
 
 void ror(rot8_iter *iter) {
     *(iter->mem_now) = ((*(iter->mem_now) & 1) << (DATA_WIDTH - 1) |
-			(*(iter->mem_now)) >> 1); // Rotate right pointed data
+			(*(iter->mem_now)) >> 1);  // Rotate right pointed data
 }
 
 void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
-// TODO
 void biz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 0) {
 	iter->loop_depth = 0;
@@ -113,7 +113,6 @@ void biz(rot8_iter *iter) {
     }
 }
 
-// TODO
 void rnz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 1) {
 	iter->loop_depth = 0;
