@@ -7,10 +7,12 @@
 #define MEM_SIZE 256
 #define INS_SIZE 16384
 
-typedef uint8_t rot8_data;
+typedef uint32_t rot8_data;
 typedef uint8_t rot8_loop_depth;
+typedef uint8_t rot8_ins_size;
 
-#define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
+// #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
+#define DATA_WIDTH 17  // Just for test.
 
 typedef enum {
     STP,  // Step Tape Pointer,'>'
@@ -39,6 +41,6 @@ void rnz(rot8_iter *iter);
 rot8_data out(rot8_iter *iter);
 void inp(rot8_iter *iter, rot8_data input);
 
-void run(char raw_ins[], int step);
+void run(char raw_ins[], rot8_ins_size step);
 
 #endif

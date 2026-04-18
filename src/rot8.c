@@ -66,14 +66,14 @@ rot8_bytecode rot8_translate(char c) {
     return (OUT);
 }
 
-void run(char raw_ins[], int step) {
+void run(char raw_ins[], rot8_ins_size step) {
     rot8_bytecode *ins;
     rot8_data *mem;
     rot8_iter it;
     rot8_mem_init(&mem);
     rot8_ins_init(&ins);
     rot8_iter_init(&it, mem, ins);
-    for (int i = 0; i < step; i++) {
+    for (rot8_ins_size i = 0; i < step; i++) {
 	(it.ins_now)[i] = rot8_translate(raw_ins[i]);
     }
     while (it.ins_now != (ins + step)) {
