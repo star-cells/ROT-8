@@ -14,6 +14,8 @@ typedef uint8_t rot8_ins_size;
 // #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
 #define UNIT_SIZE 8  // Just for test.
 
+#define ROT8_BC_TO_CHAR(bc) ("><+-[].,"[(bc)])
+
 typedef enum {
     STP,  // Step Tape Pointer,'>'
     BTP,  // Back Tape Pointer,'<'
