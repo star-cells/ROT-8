@@ -12,7 +12,7 @@ typedef uint8_t rot8_loop_depth;
 typedef uint8_t rot8_ins_size;
 
 // #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
-#define UNIT_SIZE 17  // Just for test.
+#define UNIT_SIZE 8  // Just for test.
 
 typedef enum {
     STP,  // Step Tape Pointer,'>'
