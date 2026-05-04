@@ -22,8 +22,10 @@ void read_tape(const char *filename, char *tape) {
 
     char get;
     while ((get = fgetc(fp)) != EOF) {
-	if (strchr("><+-[].,", get) != NULL) *tail = get;
-	tail++;
+	if (strchr("><+-[].,", get) != NULL) {
+	    *tail = get;
+	    tail++;
+	}
     }
     fclose(fp);
 }
