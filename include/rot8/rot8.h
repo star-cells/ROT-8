@@ -7,7 +7,7 @@
 #define MEM_SIZE 256
 #define INS_SIZE 16384
 
-typedef uint32_t rot8_data;
+typedef uint8_t rot8_data;
 typedef uint8_t rot8_loop_depth;
 typedef uint8_t rot8_ins_size;
 
