@@ -28,4 +28,5 @@ void read_tape(const char *filename, char *tape) {
 	}
     }
     fclose(fp);
+    *tail = '\0';
 }

@@ -9,7 +9,7 @@
 
 typedef uint8_t rot8_data;
 typedef uint8_t rot8_loop_depth;
-typedef uint8_t rot8_ins_size;
+typedef uint32_t rot8_ins_size;
 
 // #define DATA_WIDTH (sizeof(rot8_data) * CHAR_BIT)
 #define UNIT_SIZE 8  // Just for test.
