@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 #define MEM_SIZE 256
-#define INS_SIZE 16384
+#define INS_SIZE 65536
 
 typedef uint8_t rot8_data;
 typedef uint8_t rot8_loop_depth;
