@@ -2,3 +2,4 @@ build/
 .cache/
 .continue/
 .vscode/
+tapes/test.rot8
