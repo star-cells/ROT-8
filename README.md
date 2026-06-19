@@ -35,10 +35,10 @@ ROT-8 ([rəʊˈteɪt]) 提供了一套简洁的指令集,使利用无ALU的各�
 ### 构建
 
 ```sh
-
-  cmake -B build -G Ninja
-  ninja -C build
-
+mkdir build
+cd build
+cmake ..
+make -j$(nproc)
 ```
 
 ### 运行(测试)
