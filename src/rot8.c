@@ -1,7 +1,6 @@
 #include "rot8/rot8.h"
 // #include "rot8_error.h"
 #include <limits.h>
-#include <stdbit.h>
 
 #include "rot8/rot8_io.h"
 #include "rot8/rot8_mem.h"
