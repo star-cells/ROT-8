@@ -15,22 +15,22 @@ struct rot8_iter {
 void step_ins(rot8_iter *iter) {
     switch (*(iter->ins_now)) {
 	case STP:
-	    stp(iter);
+	    rot8_stp(iter);
 	    break;
 	case BTP:
-	    btp(iter);
+	    rot8_btp(iter);
 	    break;
 	case ROR:
-	    ror(iter);
+	    rot8_ror(iter);
 	    break;
 	case FLB:
-	    flb(iter);
+	    rot8_flb(iter);
 	    break;
 	case BIZ:
-	    biz(iter);
+	    rot8_biz(iter);
 	    break;
 	case RNZ:
-	    rnz(iter);
+	    rot8_rnz(iter);
 	    break;
 	case OUT:
 	    rot8_out_io(iter);
@@ -66,7 +66,7 @@ rot8_bytecode rot8_translate(char c) {
     return (OUT);
 }
 
-void run(char raw_ins[], rot8_ins_size step) {
+void rot8_run(char raw_ins[], rot8_ins_size step) {
     rot8_bytecode *ins;
     rot8_data *mem;
     rot8_iter it;
@@ -88,18 +88,18 @@ void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_bytecode *ins) {
     iter->ins_now = ins;
 }
 
-void stp(rot8_iter *iter) { iter->mem_now++; }
+void rot8_stp(rot8_iter *iter) { iter->mem_now++; }
 
-void btp(rot8_iter *iter) { iter->mem_now--; }
+void rot8_btp(rot8_iter *iter) { iter->mem_now--; }
 
-void ror(rot8_iter *iter) {
+void rot8_ror(rot8_iter *iter) {
     *(iter->mem_now) = ((*(iter->mem_now) & 1) << (CELL_SIZE - 1) |
 			(*(iter->mem_now)) >> 1);  // Rotate right pointed data
 }
 
-void flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
+void rot8_flb(rot8_iter *iter) { *(iter->mem_now) ^= 1; }
 
-void biz(rot8_iter *iter) {
+void rot8_biz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 0) {
 	iter->loop_depth = 0;
 	iter->ins_now++;
@@ -113,7 +113,7 @@ void biz(rot8_iter *iter) {
     }
 }
 
-void rnz(rot8_iter *iter) {
+void rot8_rnz(rot8_iter *iter) {
     if ((*(iter->mem_now) & 1) == 1) {
 	iter->loop_depth = 0;
 	iter->ins_now--;
@@ -128,6 +128,6 @@ void rnz(rot8_iter *iter) {
     }
 }
 
-rot8_data out(rot8_iter *iter) { return (*(iter->mem_now)); }
+rot8_data rot8_out(rot8_iter *iter) { return (*(iter->mem_now)); }
 
-void inp(rot8_iter *iter, rot8_data input) { *(iter->mem_now) = input; }
+void rot8_inp(rot8_iter *iter, rot8_data input) { *(iter->mem_now) = input; }

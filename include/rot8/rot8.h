@@ -34,15 +34,15 @@ void rot8_iter_init(rot8_iter *iter, rot8_data *mem, rot8_bytecode *ins);
 
 void step_ins(rot8_iter *iter);
 
-void stp(rot8_iter *iter);
-void btp(rot8_iter *iter);
-void ror(rot8_iter *iter);
-void flb(rot8_iter *iter);
-void biz(rot8_iter *iter);
-void rnz(rot8_iter *iter);
-rot8_data out(rot8_iter *iter);
-void inp(rot8_iter *iter, rot8_data input);
+void rot8_stp(rot8_iter *iter);
+void rot8_btp(rot8_iter *iter);
+void rot8_ror(rot8_iter *iter);
+void rot8_flb(rot8_iter *iter);
+void rot8_biz(rot8_iter *iter);
+void rot8_rnz(rot8_iter *iter);
+rot8_data rot8_out(rot8_iter *iter);
+void rot8_inp(rot8_iter *iter, rot8_data input);
 
-void run(char raw_ins[], rot8_ins_size step);
+void rot8_run(char raw_ins[], rot8_ins_size step);
 
 #endif
